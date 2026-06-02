@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.opencod.mapper.AiFriendMapper">
+
+    <resultMap id="AiFriendResult" type="com.opencod.model.entity.AiFriend">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="characterType" column="character_type"/>
+        <result property="friendName" column="friend_name"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="findByUserId" resultMap="AiFriendResult">
+        SELECT * FROM ai_friend WHERE user_id = #{userId}
+    </select>
+
+    <insert id="insert" parameterType="com.opencod.model.entity.AiFriend" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO ai_friend (user_id, character_type, friend_name)
+        VALUES (#{userId}, #{characterType}, #{friendName})
+    </insert>
+
+    <update id="update" parameterType="com.opencod.model.entity.AiFriend">
+        UPDATE ai_friend
+        <set>
+            <if test="characterType != null">character_type = #{characterType},</if>
+            <if test="friendName != null">friend_name = #{friendName},</if>
+        </set>
+        WHERE user_id = #{userId}
+    </update>
+
+    <delete id="deleteByUserId">
+        DELETE FROM ai_friend WHERE user_id = #{userId}
+    </delete>
+
+</mapper>

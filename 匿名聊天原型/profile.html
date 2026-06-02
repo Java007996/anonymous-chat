@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>个人中心 - 设置</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        body { background-color: #f3f4f6; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; font-family: sans-serif; }
+        .phone-container { width: 375px; height: 812px; background: white; border: 8px solid #374151; border-radius: 40px; position: relative; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+        .status-bar { height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; font-size: 12px; font-weight: bold; }
+        .content { flex: 1; overflow-y: auto; background-color: #f9fafb; scrollbar-width: none; }
+        .content::-webkit-scrollbar { display: none; }
+        .nav-bar { height: 80px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-around; align-items: center; background: white; padding-bottom: 20px; }
+        .list-item { display: flex; items: center; justify-content: space-between; padding: 16px; background: white; border-bottom: 1px solid #f3f4f6; }
+    </style>
+</head>
+<body>
+<div class="phone-container">
+<!-- 状态栏 -->
+<div class="status-bar">
+<span>09:41</span>
+<div class="flex gap-1.5">
+<iconify-icon icon="mingcute:signal-line"></iconify-icon>
+<iconify-icon icon="mingcute:wifi-line"></iconify-icon>
+<iconify-icon icon="mingcute:battery-line"></iconify-icon>
+</div>
+</div>
+<!-- 内容区 -->
+<div class="content">
+<!-- 头部资料区 -->
+<div class="bg-white px-6 pt-6 pb-8 text-center relative">
+<div class="absolute right-6 top-6">
+<iconify-icon class="text-2xl text-gray-500" icon="mingcute:settings-3-line"></iconify-icon>
+</div>
+<div class="w-20 h-20 bg-gray-100 rounded-full mx-auto mb-4 border-4 border-gray-50 overflow-hidden flex items-center justify-center">
+<iconify-icon class="text-gray-300 text-5xl" icon="mingcute:user-3-fill"></iconify-icon>
+</div>
+<h2 class="text-lg font-bold text-gray-800 mb-1">匿名用户_1024</h2>
+<p class="text-xs text-gray-400">ID: 88726351 · 活跃等级 Lv.5</p>
+<div class="flex justify-center gap-8 mt-6">
+<div class="text-center">
+<div class="text-sm font-bold text-gray-800">12</div>
+<div class="text-[10px] text-gray-400 uppercase">动态</div>
+</div>
+<div class="text-center">
+<div class="text-sm font-bold text-gray-800">520</div>
+<div class="text-[10px] text-gray-400 uppercase">获赞</div>
+</div>
+<div class="text-center">
+<div class="text-sm font-bold text-gray-800">86</div>
+<div class="text-[10px] text-gray-400 uppercase">访客</div>
+</div>
+</div>
+</div>
+<!-- VIP 模块 -->
+<div class="px-4 -mt-4 mb-6">
+<div class="bg-gray-800 rounded-xl p-4 text-white flex items-center justify-between shadow-lg">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center">
+<iconify-icon class="text-yellow-500 text-2xl" icon="mingcute:vip-1-fill"></iconify-icon>
+</div>
+<div>
+<div class="text-sm font-bold">黑金会员</div>
+<div class="text-[10px] text-gray-400">专享精准匹配 &amp; 无限畅聊</div>
+</div>
+</div>
+<button class="px-4 py-1.5 bg-white text-gray-800 text-[10px] font-bold rounded-full">立即续费</button>
+</div>
+</div>
+<!-- 功能列表组 1 -->
+<div class="mb-4">
+<div class="list-item rounded-t-2xl">
+<div class="flex items-center gap-3">
+<iconify-icon class="text-xl text-gray-600" icon="mingcute:box-3-line"></iconify-icon>
+<span class="text-sm text-gray-700">我的树洞动态</span>
+</div>
+<iconify-icon class="text-gray-300" icon="mingcute:right-line"></iconify-icon>
+</div>
+<div class="list-item">
+<div class="flex items-center gap-3">
+<iconify-icon class="text-xl text-gray-600" icon="mingcute:heart-line"></iconify-icon>
+<span class="text-sm text-gray-700">我赞过的</span>
+</div>
+<iconify-icon class="text-gray-300" icon="mingcute:right-line"></iconify-icon>
+</div>
+<div class="list-item">
+<div class="flex items-center gap-3">
+<iconify-icon class="text-xl text-gray-600" icon="mingcute:history-line"></iconify-icon>
+<span class="text-sm text-gray-700">匹配历史</span>
+</div>
+<iconify-icon class="text-gray-300" icon="mingcute:right-line"></iconify-icon>
+</div>
+</div>
+<!-- 功能列表组 2 -->
+<div class="mb-4">
+<div class="list-item">
+<div class="flex items-center gap-3">
+<iconify-icon class="text-xl text-gray-600" icon="mingcute:shield-check-line"></iconify-icon>
+<span class="text-sm text-gray-700">隐私与安全</span>
+</div>
+<iconify-icon class="text-gray-300" icon="mingcute:right-line"></iconify-icon>
+</div>
+<div class="list-item">
+<div class="flex items-center gap-3">
+<iconify-icon class="text-xl text-gray-600" icon="mingcute:customer-service-line"></iconify-icon>
+<span class="text-sm text-gray-700">反馈与帮助</span>
+</div>
+<iconify-icon class="text-gray-300" icon="mingcute:right-line"></iconify-icon>
+</div>
+<div class="list-item">
+<div class="flex items-center gap-3">
+<iconify-icon class="text-xl text-gray-600" icon="mingcute:information-line"></iconify-icon>
+<span class="text-sm text-gray-700">关于我们</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="text-[10px] text-gray-300">v2.4.0</span>
+<iconify-icon class="text-gray-300" icon="mingcute:right-line"></iconify-icon>
+</div>
+</div>
+</div>
+<div class="px-6 py-4">
+<button class="w-full py-3 bg-gray-50 border border-gray-200 text-gray-400 text-sm font-medium rounded-xl">退出登录</button>
+</div>
+</div>
+<!-- 底部导航 -->
+<div class="nav-bar">
+<a class="flex flex-col items-center gap-1 text-gray-400" href="index.html">
+<iconify-icon class="text-2xl" icon="mingcute:radar-line"></iconify-icon>
+<span class="text-[10px]">匹配</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="tree_hole.html">
+<iconify-icon class="text-2xl" icon="mingcute:box-3-line"></iconify-icon>
+<span class="text-[10px]">树洞</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-800" href="profile.html">
+<iconify-icon class="text-2xl" icon="mingcute:user-3-fill"></iconify-icon>
+<span class="text-[10px] font-bold">我的</span>
+</a>
+</div>
+</div>
+</body>
+</html>

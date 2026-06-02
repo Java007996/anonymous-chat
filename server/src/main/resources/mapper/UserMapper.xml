@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.opencod.mapper.UserMapper">
+
+    <resultMap id="UserResult" type="com.opencod.model.entity.User">
+        <id property="id" column="id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="nickname" column="nickname"/>
+        <result property="signature" column="signature"/>
+        <result property="gender" column="gender"/>
+        <result property="birthYear" column="birth_year"/>
+        <result property="city" column="city"/>
+        <result property="province" column="province"/>
+        <result property="ip" column="ip"/>
+        <result property="avatarUrl" column="avatar_url"/>
+        <result property="status" column="status"/>
+        <result property="isTemp" column="is_temp"/>
+        <result property="expectGender" column="expect_gender"/>
+        <result property="expectAgeGroup" column="expect_age_group"/>
+        <result property="expectCity" column="expect_city"/>
+        <result property="tags" column="tags"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="lastLoginAt" column="last_login_at"/>
+    </resultMap>
+
+    <select id="findById" resultMap="UserResult">
+        SELECT * FROM user WHERE id = #{id}
+    </select>
+
+    <select id="findByUsername" resultMap="UserResult">
+        SELECT * FROM user WHERE username = #{username}
+    </select>
+
+    <insert id="insert" parameterType="com.opencod.model.entity.User" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user (username, password, nickname, signature, gender, birth_year, city, province, ip, avatar_url, status, is_temp, expect_gender, expect_age_group, expect_city, tags)
+        VALUES (#{username}, #{password}, #{nickname}, #{signature}, #{gender}, #{birthYear}, #{city}, #{province}, #{ip}, #{avatarUrl}, #{status}, #{isTemp}, #{expectGender}, #{expectAgeGroup}, #{expectCity}, #{tags})
+    </insert>
+
+    <update id="update" parameterType="com.opencod.model.entity.User">
+        UPDATE user
+        SET nickname = #{nickname}, signature = #{signature}, city = #{city}, province = #{province},
+            ip = #{ip}, avatar_url = #{avatarUrl}, status = #{status}, is_temp = #{isTemp},
+            expect_gender = #{expectGender}, expect_age_group = #{expectAgeGroup}, expect_city = #{expectCity},
+            tags = #{tags}, last_login_at = #{lastLoginAt}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE user SET status = #{status} WHERE id = #{id}
+    </update>
+
+    <select id="countBanCheck" resultType="int">
+        SELECT COUNT(*) FROM report
+        WHERE reported_id = #{userId}
+        AND created_at > DATE_SUB(NOW(), INTERVAL #{hours} HOUR)
+    </select>
+
+    <delete id="deleteTempUsers">
+        DELETE FROM user WHERE is_temp = 1 AND created_at &lt; DATE_SUB(NOW(), INTERVAL #{hours} HOUR)
+        AND id NOT IN (SELECT user_a_id FROM chat_session WHERE ended_at IS NULL)
+        AND id NOT IN (SELECT user_b_id FROM chat_session WHERE ended_at IS NULL)
+    </delete>
+
+</mapper>

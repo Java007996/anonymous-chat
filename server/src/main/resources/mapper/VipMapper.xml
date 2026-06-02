@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.opencod.mapper.VipMapper">
+
+    <resultMap id="UserVipResult" type="com.opencod.model.entity.UserVip">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="expireAt" column="expire_at"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <resultMap id="VipPackageResult" type="com.opencod.model.entity.VipPackage">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="durationDays" column="duration_days"/>
+        <result property="price" column="price"/>
+        <result property="description" column="description"/>
+    </resultMap>
+
+    <select id="findByUserId" resultMap="UserVipResult">
+        SELECT * FROM user_vip WHERE user_id = #{userId}
+    </select>
+
+    <insert id="insert" parameterType="com.opencod.model.entity.UserVip" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user_vip (user_id, expire_at)
+        VALUES (#{userId}, #{expireAt})
+    </insert>
+
+    <update id="updateExpireAt">
+        UPDATE user_vip SET expire_at = #{expireAt} WHERE user_id = #{userId}
+    </update>
+
+    <select id="findAllPackages" resultMap="VipPackageResult">
+        SELECT * FROM vip_package ORDER BY price ASC
+    </select>
+
+</mapper>

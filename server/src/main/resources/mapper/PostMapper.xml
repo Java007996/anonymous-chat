@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.opencod.mapper.PostMapper">
+
+    <resultMap id="PostResult" type="com.opencod.model.entity.Post">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="nickname" column="nickname"/>
+        <result property="content" column="content"/>
+        <result property="tag" column="tag"/>
+        <result property="likeCount" column="like_count"/>
+        <result property="replyCount" column="reply_count"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <resultMap id="ReplyResult" type="com.opencod.model.entity.PostReply">
+        <id property="id" column="id"/>
+        <result property="postId" column="post_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="nickname" column="nickname"/>
+        <result property="content" column="content"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <resultMap id="LikeResult" type="com.opencod.model.entity.PostLike">
+        <id property="id" column="id"/>
+        <result property="postId" column="post_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.opencod.model.entity.Post" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO post (user_id, nickname, content, tag)
+        VALUES (#{userId}, #{nickname}, #{content}, #{tag})
+    </insert>
+
+    <select id="findById" resultMap="PostResult">
+        SELECT * FROM post WHERE id = #{id}
+    </select>
+
+    <select id="findByPage" resultMap="PostResult">
+        SELECT * FROM post
+        <where>
+            <if test="tag != null and tag != ''">
+                AND tag = #{tag}
+            </if>
+        </where>
+        ORDER BY created_at DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="findByUserId" resultMap="PostResult">
+        SELECT * FROM post WHERE user_id = #{userId}
+        ORDER BY created_at DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <update id="incrementLikeCount">
+        UPDATE post SET like_count = like_count + 1 WHERE id = #{postId}
+    </update>
+
+    <update id="decrementLikeCount">
+        UPDATE post SET like_count = like_count - 1 WHERE id = #{postId}
+    </update>
+
+    <update id="incrementReplyCount">
+        UPDATE post SET reply_count = reply_count + 1 WHERE id = #{postId}
+    </update>
+
+    <insert id="insertReply" parameterType="com.opencod.model.entity.PostReply" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO post_reply (post_id, user_id, nickname, content)
+        VALUES (#{postId}, #{userId}, #{nickname}, #{content})
+    </insert>
+
+    <select id="findRepliesByPostId" resultMap="ReplyResult">
+        SELECT * FROM post_reply WHERE post_id = #{postId} ORDER BY created_at ASC
+    </select>
+
+    <select id="findLike" resultMap="LikeResult">
+        SELECT * FROM post_like WHERE post_id = #{postId} AND user_id = #{userId}
+    </select>
+
+    <insert id="insertLike" parameterType="com.opencod.model.entity.PostLike">
+        INSERT INTO post_like (post_id, user_id)
+        VALUES (#{postId}, #{userId})
+    </insert>
+
+    <delete id="deleteLike">
+        DELETE FROM post_like WHERE post_id = #{postId} AND user_id = #{userId}
+    </delete>
+
+    <select id="findLikedByUserId" resultMap="PostResult">
+        SELECT p.* FROM post p
+        INNER JOIN post_like pl ON p.id = pl.post_id
+        WHERE pl.user_id = #{userId}
+        ORDER BY pl.created_at DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+</mapper>

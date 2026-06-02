@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>匿名树洞 - 广场</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.3.4.3.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.1.0.7.js"></script>
+<style>
+        body { background-color: #f3f4f6; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; font-family: sans-serif; }
+        .phone-container { width: 375px; height: 812px; background: white; border: 8px solid #374151; border-radius: 40px; position: relative; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+        .status-bar { height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; font-size: 12px; font-weight: bold; }
+        .content { flex: 1; overflow-y: auto; background-color: #f9fafb; scrollbar-width: none; }
+        .content::-webkit-scrollbar { display: none; }
+        .nav-bar { height: 80px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-around; align-items: center; background: white; padding-bottom: 20px; }
+        .post-card { background: white; border-bottom: 1px solid #f3f4f6; padding: 16px; }
+        .floating-btn { position: absolute; bottom: 100px; right: 20px; width: 56px; height: 56px; border-radius: 28px; background: #1f2937; display: flex; items: center; justify: center; color: white; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body>
+<div class="phone-container">
+<!-- 状态栏 -->
+<div class="status-bar">
+<span>09:41</span>
+<div class="flex gap-1.5">
+<iconify-icon icon="mingcute:signal-line"></iconify-icon>
+<iconify-icon icon="mingcute:wifi-line"></iconify-icon>
+<iconify-icon icon="mingcute:battery-line"></iconify-icon>
+</div>
+</div>
+<!-- 顶部导航栏 -->
+<div class="px-4 py-2 flex items-center justify-between border-b border-gray-100 bg-white sticky top-0 z-10">
+<h1 class="text-lg font-bold text-gray-800">匿名树洞</h1>
+<iconify-icon class="text-xl text-gray-500" icon="mingcute:search-2-line"></iconify-icon>
+</div>
+<!-- 分类标签 -->
+<div class="flex gap-6 px-6 py-3 bg-white border-b border-gray-100 text-sm overflow-x-auto no-scrollbar">
+<span class="font-bold text-gray-800 border-b-2 border-gray-800 pb-1 shrink-0">广场</span>
+<span class="text-gray-400 shrink-0">附近</span>
+<span class="text-gray-400 shrink-0">热门</span>
+<span class="text-gray-400 shrink-0">树洞精选</span>
+<span class="text-gray-400 shrink-0">悄悄话</span>
+</div>
+<!-- 内容列表 -->
+<div class="content">
+<!-- 帖子项 1 -->
+<div class="post-card">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
+<iconify-icon class="text-gray-500 text-xl" icon="mingcute:cat-fill"></iconify-icon>
+</div>
+<div>
+<div class="text-sm font-bold text-gray-700">路边的流浪猫</div>
+<div class="text-[10px] text-gray-400">12分钟前 · 距离1.2km</div>
+</div>
+</div>
+<div class="text-sm text-gray-600 leading-relaxed mb-4">
+                今天在路边看到一只橘猫，感觉它也很孤独。在这个城市漂泊了三年，有时候觉得找个能说话的人真难。有没有人也还没睡？
+            </div>
+<div class="flex items-center gap-6 text-gray-400">
+<div class="flex items-center gap-1">
+<iconify-icon class="text-lg" icon="mingcute:thumb-up-line"></iconify-icon>
+<span class="text-xs">24</span>
+</div>
+<div class="flex items-center gap-1">
+<iconify-icon class="text-lg" icon="mingcute:comment-line"></iconify-icon>
+<span class="text-xs">8</span>
+</div>
+<iconify-icon class="text-lg ml-auto" icon="mingcute:share-forward-line"></iconify-icon>
+</div>
+</div>
+<!-- 帖子项 2 (带图片) -->
+<div class="post-card">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
+<iconify-icon class="text-gray-500 text-xl" icon="mingcute:ghost-fill"></iconify-icon>
+</div>
+<div>
+<div class="text-sm font-bold text-gray-700">深夜打工人</div>
+<div class="text-[10px] text-gray-400">2小时前</div>
+</div>
+</div>
+<div class="text-sm text-gray-600 leading-relaxed mb-3">
+                凌晨两点的办公室，只有机器运作的声音。希望能快点结束这种生活，去海边看日出。
+            </div>
+<div class="w-full aspect-video bg-gray-100 rounded-lg mb-4 flex items-center justify-center">
+<img alt="Empty office at night" class="w-full h-full object-cover rounded-lg opacity-40" src="https://modao.cc/agent-py/media/generated_images/2026-04-03/ea66d4c61bf848a588cc014d604ad9fd.jpg"/>
+</div>
+<div class="flex items-center gap-6 text-gray-400">
+<div class="flex items-center gap-1">
+<iconify-icon class="text-lg text-gray-600" icon="mingcute:thumb-up-fill"></iconify-icon>
+<span class="text-xs text-gray-600">156</span>
+</div>
+<div class="flex items-center gap-1">
+<iconify-icon class="text-lg" icon="mingcute:comment-line"></iconify-icon>
+<span class="text-xs">42</span>
+</div>
+<iconify-icon class="text-lg ml-auto" icon="mingcute:share-forward-line"></iconify-icon>
+</div>
+</div>
+<!-- 帖子项 3 -->
+<div class="post-card">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
+<iconify-icon class="text-gray-500 text-xl" icon="mingcute:lightning-fill"></iconify-icon>
+</div>
+<div>
+<div class="text-sm font-bold text-gray-700">匿名用户_9921</div>
+<div class="text-[10px] text-gray-400">昨天</div>
+</div>
+</div>
+<div class="text-sm text-gray-600 leading-relaxed mb-4">
+                有人想玩暗号匹配吗？暗号是“今晚吃火锅”，在线等一个有趣的人。
+            </div>
+<div class="flex items-center gap-6 text-gray-400">
+<div class="flex items-center gap-1">
+<iconify-icon class="text-lg" icon="mingcute:thumb-up-line"></iconify-icon>
+<span class="text-xs">12</span>
+</div>
+<div class="flex items-center gap-1 text-gray-800 font-bold">
+<iconify-icon class="text-lg" icon="mingcute:comment-line"></iconify-icon>
+<span class="text-xs">3</span>
+</div>
+<iconify-icon class="text-lg ml-auto" icon="mingcute:share-forward-line"></iconify-icon>
+</div>
+</div>
+<div class="p-8 text-center text-gray-300 text-xs">
+            —— 已经到底啦 ——
+        </div>
+</div>
+<!-- 悬浮发帖按钮 -->
+<button class="floating-btn flex items-center justify-center active:scale-90 transition-transform">
+<iconify-icon class="text-3xl" icon="mingcute:add-line"></iconify-icon>
+</button>
+<!-- 底部导航 -->
+<div class="nav-bar">
+<a class="flex flex-col items-center gap-1 text-gray-400" href="index.html">
+<iconify-icon class="text-2xl" icon="mingcute:radar-line"></iconify-icon>
+<span class="text-[10px]">匹配</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-800" href="tree_hole.html">
+<iconify-icon class="text-2xl" icon="mingcute:box-3-fill"></iconify-icon>
+<span class="text-[10px] font-bold">树洞</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="profile.html">
+<iconify-icon class="text-2xl" icon="mingcute:user-3-line"></iconify-icon>
+<span class="text-[10px]">我的</span>
+</a>
+</div>
+</div>
+</body>
+</html>
